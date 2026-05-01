@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | E-Wallet</title>
+    <meta name="description" content="Your E-Wallet dashboard — view balance, send money, track transactions.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-wallet"></i></div>
+                E-Wallet
+            </div>
+            <div class="nav-links">
+                <span id="user-greeting" class="text-muted" style="font-size:0.9rem;">Loading...</span>
+                <a href="admin.html" class="btn btn-outline btn-sm" id="admin-link">
+                    <i class="fa-solid fa-chart-line" style="margin-right:5px"></i> Admin
+                </a>
+                <button id="logout-btn" class="btn btn-outline btn-sm">
+                    Logout <i class="fa-solid fa-arrow-right-from-bracket" style="margin-left:5px"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <!-- Balance Card -->
+                <div class="balance-card">
+                    <div class="balance-label">Total Balance</div>
+                    <div class="balance-amount" id="balance-display">$0.00</div>
+                    <div style="font-size:0.8rem; opacity:0.75;">
+                        <i class="fa-solid fa-fingerprint" style="margin-right:4px"></i>
+                        Account: <span id="account-id">...</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+                    <button id="add-funds-btn" class="btn btn-success" style="flex:1; font-size:0.85rem;">
+                        <i class="fa-solid fa-plus" style="margin-right:6px"></i> Add Funds
+                    </button>
+                </div>
+
+                <!-- Transfer Form -->
+                <div class="glass-panel" style="padding:1.5rem; margin-top:1rem;">
+                    <h3 style="margin-bottom:1.2rem; font-size:1.05rem;">
+                        <i class="fa-solid fa-paper-plane" style="margin-right:6px; color:var(--primary)"></i>
+                        Send Money
+                    </h3>
+                    <form id="transfer-form">
+                        <div class="form-group">
+                            <label class="form-label">Recipient Email</label>
+                            <input type="email" id="recipient-email" class="form-control" placeholder="user@example.com"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount ($)</label>
+                            <input type="number" id="transfer-amount" class="form-control" placeholder="0.00" min="1"
+                                step="0.01" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;" id="transfer-btn">
+                            Transfer Now <i class="fa-solid fa-paper-plane" style="margin-left:8px"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="glass-panel" style="padding:1.5rem; min-height:500px;">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left" style="margin-right:8px; color:var(--accent)"></i>
+                            Recent Transactions</h3>
+                        <button class="btn btn-outline btn-sm" id="refresh-btn">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                    <div class="transaction-list" id="transaction-list">
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="fa-solid fa-receipt"></i></div>
+                            <p>No transactions yet</p>
+                            <span class="text-muted" style="font-size:0.85rem;">Send money to get started</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Utilities -->
+    <div id="toast-container"></div>
+    <div class="loader-overlay" id="global-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+
+    <!-- App Scripts (order: firebase init → ui → wallet/transactions → auth last for route guard) -->
+    <script src="js/firebase.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/wallet.js"></script>
+    <script src="js/transactions.js"></script>
+
+</body>
+
+</html>

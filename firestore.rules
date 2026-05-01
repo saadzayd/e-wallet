@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read user documents (needed for transfer lookups by email)
+      allow read: if request.auth != null;
+
+      // Users can only create their own document
+      allow create: if request.auth != null && request.auth.uid == userId;
+
+      // Users can update their own document freely
+      // AND any authenticated user can update another user's BALANCE field only
+      // (needed for the transfer runTransaction to credit the recipient)
+      allow update: if request.auth != null && (
+        // Case 1: Updating your own document — always allowed
+        request.auth.uid == userId ||
+        // Case 2: Another user is crediting balance during a transfer
+        // Only the 'balance' field may change — no other fields
+        (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance']) &&
+          request.resource.data.balance > resource.data.balance
+        )
+      );
+
+      // No deletes
+      allow delete: if false;
+    }
+
+    // Transactions collection
+    match /transactions/{transactionId} {
+      // Authenticated users can read all transactions
+      // (filtered client-side to show only their own)
+      allow read: if request.auth != null;
+
+      // Authenticated users can create transactions
+      allow create: if request.auth != null
+        && request.resource.data.fromUser == request.auth.uid;
+
+      // No updates or deletes on transactions (immutable ledger)
+      allow update, delete: if false;
+    }
+  }
+}

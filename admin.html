@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | E-Wallet</title>
+    <meta name="description" content="E-Wallet admin panel — view analytics, users, and transactions.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+                Admin Panel
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-arrow-left" style="margin-right:5px"></i> Dashboard
+                </a>
+                <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+            </div>
+        </nav>
+
+        <main style="padding:0.5rem 0 3rem;">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon" style="background:rgba(99,102,241,0.12); color:var(--primary);">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-users">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon" style="background:rgba(16,185,129,0.12); color:var(--success);">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-transactions">0</h3>
+                        <p>Total Transactions</p>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon" style="background:rgba(236,72,153,0.12); color:var(--secondary);">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-volume">$0</h3>
+                        <p>Total Volume</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="glass-panel chart-card">
+                    <div class="chart-header">
+                        <h3>Daily Transaction Activity</h3>
+                    </div>
+                    <canvas id="lineChart"></canvas>
+                </div>
+                <div class="glass-panel chart-card">
+                    <div class="chart-header">
+                        <h3>Transaction Distribution</h3>
+                    </div>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-panel chart-card" style="margin-bottom:1.5rem;">
+                <div class="chart-header">
+                    <h3>Top Active Users</h3>
+                </div>
+                <canvas id="barChart" style="height:350px !important;"></canvas>
+            </div>
+
+            <!-- Users Table -->
+            <div class="glass-panel" style="padding:1.5rem; margin-bottom:1.5rem;">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-users" style="margin-right:8px; color:var(--primary)"></i> All Users</h3>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Balance</th>
+                                <th>Activity</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                    Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Transactions Table -->
+            <div class="glass-panel" style="padding:1.5rem;">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-receipt" style="margin-right:8px; color:var(--accent)"></i> Recent
+                        Transactions</h3>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-tx-body">
+                            <tr>
+                                <td colspan="4" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                    Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+    <div class="loader-overlay" id="global-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/firebase.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+
+</html>

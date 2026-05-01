@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Wallet | Next Generation Digital Finance</title>
+    <meta name="description" content="A real-time, secure, and data-driven e-wallet platform with analytics.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-wallet"></i></div>
+                E-Wallet
+            </div>
+            <div class="nav-links">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+        </nav>
+
+        <main class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Manage Your Money <br><span class="text-gradient">Intelligently</span></h1>
+                <p class="hero-subtitle">
+                    Experience real-time transactions, comprehensive analytics, and enterprise-grade security.
+                    The future of digital payments is here.
+                </p>
+                <div class="hero-actions">
+                    <a href="register.html" class="btn btn-primary btn-lg">
+                        Open Free Account <i class="fa-solid fa-arrow-right" style="margin-left:8px"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual"></div>
+        </main>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 style="text-align:center; margin-bottom:0.5rem; font-size:2rem;">Why Choose <span class="text-gradient">E-Wallet</span>?</h2>
+            <p style="text-align:center; color:var(--text-muted); margin-bottom:2.5rem;">Everything you need in one platform</p>
+            <div class="features-grid">
+                <div class="glass-panel feature-card fade-in">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Instant Transfers</h3>
+                    <p>Send and receive money in real-time with zero delays. Every transaction updates instantly.</p>
+                </div>
+                <div class="glass-panel feature-card fade-in">
+                    <div class="feature-icon" style="background:rgba(16,185,129,0.1); color:var(--success)"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Secure & Trusted</h3>
+                    <p>Enterprise-grade security powered by Firebase with encrypted transactions and fraud detection.</p>
+                </div>
+                <div class="glass-panel feature-card fade-in">
+                    <div class="feature-icon" style="background:rgba(236,72,153,0.1); color:var(--secondary)"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Track your spending patterns and view comprehensive analytics with interactive charts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 E-Wallet. Built with Firebase.</p>
+        </div>
+    </footer>
+
+    <!-- UI Utilities -->
+    <div id="toast-container"></div>
+    <div class="loader-overlay" id="global-loader"><div class="spinner"></div></div>
+
+    <!-- Firebase Compat SDK (loaded via regular script tags, works with file:// protocol) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+
+    <!-- App Scripts (order matters: firebase init → ui → auth) -->
+    <script src="js/firebase.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
